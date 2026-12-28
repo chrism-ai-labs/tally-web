@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-29 Build both public installers from the same version
+
+Use the tagged source in the Chrism AI repository for the Apple silicon and Windows x64 downloads. The workflow checks both installers before publication. Keep downloadable builds local to the device with no hosted sync settings. Stable asset names let the README point to the latest release without a manual link edit.
+
 ## 2026-12-28 Move to Chrism AI
 
 Keep the entire public history in the organisation. The original Pages repository continues to serve the app at the same address so existing home-screen installs and browser storage still work.

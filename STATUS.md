@@ -1,10 +1,12 @@
 # Status
-**Updated:** 2026-12-28
+**Updated:** 2026-12-29
 **State:** active
 **Summary:** Chrism AI publishes Tally’s web and desktop source under GPLv3.
-**Next:** Verify desktop packaging on each target platform before distributing new installers.
+**Next:** Test shortcut behaviour and upgrades on each desktop platform. See the [proposed roadmap](ROADMAP.md).
 
 ## Done recently
+
+- Published [Tally 0.5.0](https://github.com/chrism-ai-labs/tally-web/releases/tag/v0.5.0) for Apple silicon Macs and Windows x64. Added automated packaging, checksums, downloads and a [release guide](docs/releasing.md).
 
 - Linked the [live calculator](https://sai-sentinal-ai.github.io/tally-web/) and [32-second demo](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4) above the setup instructions. The example uses the same studio quote as the film.
 
@@ -16,4 +18,4 @@
 
 ## Where it runs
 
-GitHub Pages serves the web app at the [existing address](https://sai-sentinal-ai.github.io/tally-web/). Build the desktop versions from the source directory.
+GitHub Pages serves the web app at the [existing address](https://sai-sentinal-ai.github.io/tally-web/). Get desktop installers from [GitHub Releases](https://github.com/chrism-ai-labs/tally-web/releases/latest).

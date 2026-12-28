@@ -1,6 +1,11 @@
 # Tally
 
-**[Try Tally in your browser](https://sai-sentinal-ai.github.io/tally-web/)** · [Watch the 32-second demo](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4) · [Copy the example](#try-it-in-a-minute)
+**[Try Tally in your browser](https://sai-sentinal-ai.github.io/tally-web/)** · [Watch the 32-second demo](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4) · [Copy the example](#try-it-in-a-minute) · [Roadmap](ROADMAP.md)
+
+[![Download Tally for macOS on Apple silicon (DMG)](docs/download-macos.svg)](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-macOS-arm64.dmg)
+[![Download Tally for Windows x64 (EXE)](docs/download-windows.svg)](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-Windows-x64-setup.exe)
+
+[Installation guide](#install-tally) · [Release notes and checksums](https://github.com/chrism-ai-labs/tally-web/releases/latest) · [All versions](https://github.com/chrism-ai-labs/tally-web/releases)
 
 [![Watch Tally work out a studio quote in 32 seconds. Three overlapping sheets show the quote, everyday maths and saved formulas.](docs/tally-demo.jpg)](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4)
 
@@ -8,9 +13,36 @@
 
 [Read the source](source/) · [Build your own copy](#build-your-own-copy) · [GPLv3](LICENSE) · [Report an issue](https://github.com/chrism-ai-labs/tally-web/issues) · [Project home](https://github.com/chrism-ai-labs/tally-web)
 
+## Install Tally
+
+Quit any earlier version from the menu bar or system tray first.
+
+| Platform | Install and open | Show or hide |
+| --- | --- | --- |
+| Mac with Apple silicon | Open the DMG, drag Tally to Applications and launch it once. | Control + Option + Space |
+| Windows x64 | Run the setup EXE, then open Tally from Start. | Ctrl + Alt + Space |
+
+The Mac app is ad-hoc signed and lacks Apple notarisation. The Windows installer is unsigned. If your system blocks installation, [use the web app](https://sai-sentinal-ai.github.io/tally-web/). Tally starts at login by default. You can turn this off in its menu.
+
+Desktop sheets stay on this device. The browser keeps its own separate sheets.
+
 ## Set up with an agent
 
-For your own local copy, paste this into Claude Code, Codex, Antigravity, OpenCode or another coding agent with terminal access.
+Paste this into Claude Code, Codex, Antigravity, OpenCode or another coding agent with terminal access.
+
+```text
+Install Tally from the latest stable release of chrism-ai-labs/tally-web.
+Check my OS and CPU first. Use the DMG for Apple silicon or the setup EXE
+for Windows x64. Download SHA256SUMS.txt from the same release and verify
+the installer against it. Stop on any mismatch. Tell me about signing
+and ask before replacing an existing installation. Keep my sheets intact.
+Respect the OS security checks. If this machine isn't supported or the
+installer is blocked, give me https://sai-sentinal-ai.github.io/tally-web/
+instead. Show me how to open Tally with the keyboard shortcut.
+```
+
+<details>
+<summary>Run the web app from source</summary>
 
 ```text
 Run https://github.com/chrism-ai-labs/tally-web locally for me.
@@ -25,8 +57,10 @@ Give me the link, what you verified and how to stop and restart it.
 
 Use the same address each time to see your local sheets. The hosted app and your local copy store sheets separately.
 
+</details>
+
 <details>
-<summary>Prefer a Mac or Windows installer?</summary>
+<summary>Want your agent to build a native installer from source?</summary>
 
 ```text
 Build the desktop version of https://github.com/chrism-ai-labs/tally-web
@@ -67,7 +101,7 @@ The total is **$977.50**. Change `hours` to `8` and it becomes **$1,173**. Every
 
 - **Web** · Open the [live calculator](https://sai-sentinal-ai.github.io/tally-web/). No account is required for local sheets. Open the help panel for more examples.
 - **iPhone** · In Safari choose Share, then Add to Home Screen. Load it once online before going offline.
-- **Windows and Mac** · Build the desktop app below. Press Ctrl + Alt + Space on Windows or Control + Option + Space on Mac to summon it.
+- **Windows and Mac** · [Install the desktop app](#install-tally) to bring up a sheet over another window.
 
 <details>
 <summary>See the phone layout</summary>
@@ -113,6 +147,10 @@ Use a separate Supabase project you control. Review [the schema and access polic
 - [Expression engine and tests](source/src/engine/) cover operators, names, units, percentages and solving for a variable.
 - [Desktop shell](source/src-tauri/) handles the shortcut, tray, menus and local files.
 - [Sync and merge tests](source/src/sync/) cover how sheets reconcile across devices.
+
+## Releases
+
+The [release workflow](https://github.com/chrism-ai-labs/tally-web/actions/workflows/desktop.yml) builds and checks both installers together. See the [release guide](docs/releasing.md) and [roadmap](ROADMAP.md).
 
 ## Licence
 
