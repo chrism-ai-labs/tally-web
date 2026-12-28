@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   package:
+    if: github.event_name == 'workflow_dispatch' || (github.event.created && !github.event.deleted)
     name: Build and check ${{ matrix.platform }}
     strategy:
       fail-fast: false
@@ -84,6 +85,14 @@ jobs:
           if ($install.ExitCode -ne 0) { throw "Installation failed" }
           $app = Get-Item "$dir/tally.exe"
           if ($app.VersionInfo.ProductVersion -ne $env:VERSION) { throw "Installed version mismatch" }
+          $pe = [System.IO.BinaryReader]::new([System.IO.File]::OpenRead($app.FullName))
+          try {
+            $pe.BaseStream.Position = 0x3C
+            $pe.BaseStream.Position = $pe.ReadInt32()
+            if ($pe.ReadUInt32() -ne 0x4550 -or $pe.ReadUInt16() -ne 0x8664) { throw "Expected Windows x64" }
+          } finally {
+            $pe.Dispose()
+          }
           New-Item -ItemType Directory ../out
           Copy-Item $files[0].FullName ../out/Tally-Windows-x64-setup.exe
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -121,6 +130,10 @@ jobs:
               echo "Refusing to reuse an existing tag." >&2
               exit 1
             fi
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            target=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+            [[ "$target" == "$GITHUB_SHA" ]] || { echo "Tag changed during build" >&2; exit 1; }
           fi
           cd out
           sha256sum Tally-macOS-arm64.dmg Tally-Windows-x64-setup.exe > SHA256SUMS.txt
