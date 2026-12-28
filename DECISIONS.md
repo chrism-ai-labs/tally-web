@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-29 Install Tally from the phone browser
+
+Use the same progressive web app on Android and iPhone. The phone buttons lead to browser instructions. Save the scripts and styles during installation because the initial page can load before the service worker takes control. This keeps the calculator available on the first offline launch.
+
 ## 2026-12-29 Build both public installers from the same version
 
 Use the tagged source in the Chrism AI repository for the Apple silicon and Windows x64 downloads. The workflow checks both installers before publication. Keep downloadable builds local to the device with no hosted sync settings. Stable asset names let the README point to the latest release without a manual link edit.
