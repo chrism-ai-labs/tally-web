@@ -6,6 +6,8 @@
 
 ## Done recently
 
+- Added a [three-step practice sheet](https://sai-sentinal-ai.github.io/tally-web/?guide) to the web app and desktop source. Hours and tax recalculate as you type. Practice stays out of History until you choose **Open in new sheet**. Existing 0.6.0 desktop downloads retain the earlier guide.
+
 - Centred the web sheet on wide screens and capped its width at 760px. Phones keep the available width. Added a portable ZIP download button and moved the hosted team login under **On this device**. [Portable Windows request](https://github.com/chrism-ai-labs/tally-web/issues/1) completed in 0.6.0.
 
 - Released [Tally 0.6.0](https://github.com/chrism-ai-labs/tally-web/releases/tag/v0.6.0) with a Windows portable ZIP, interactive guide, a direct GitHub link and protections for unsaved work. Verified all 92 automated tests and offline reopening on Chromium and WebKit.

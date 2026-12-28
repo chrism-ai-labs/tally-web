@@ -17,7 +17,7 @@ The portable ZIP runs without a Tally installer. It requires Microsoft Edge WebV
 
 **When a spreadsheet is too much and a calculator isn’t enough.** A six-hour job becomes eight. Edit one number and Tally updates the labour, tax and total. The working stays on the page.
 
-[Try the interactive guide](https://sai-sentinal-ai.github.io/tally-web/) · Select **Guide** for six hands-on examples. No account required.
+[Try the interactive guide](https://sai-sentinal-ai.github.io/tally-web/?guide) · Change the hours, add tax and copy the total. The **Quick start** menu has six more examples. No account required.
 
 [Read the source](source/) · [Build your own copy](#build-your-own-copy) · [GPLv3](LICENSE) · [Report an issue](https://github.com/chrism-ai-labs/tally-web/issues) · [Report a security problem privately](SECURITY.md) · [Project home](https://github.com/chrism-ai-labs/tally-web)
 
