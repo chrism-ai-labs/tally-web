@@ -1,6 +1,6 @@
 # Tally
 
-Tally is a notepad calculator for the web, iPhone, Windows and macOS.
+Tally is a notepad calculator for the web, Android, iPhone, Windows and macOS.
 Start by reading STATUS.md (where things stand) and DECISIONS.md (why things are the way they are).
 
 ## Check

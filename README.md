@@ -1,19 +1,24 @@
 # Tally
 
-**[Try Tally in your browser](https://sai-sentinal-ai.github.io/tally-web/)** · [Watch the 32-second demo](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4) · [Copy the example](#try-it-in-a-minute) · [Roadmap](ROADMAP.md)
+**[Try Tally in your browser](https://sai-sentinal-ai.github.io/tally-web/)** · [Watch the 32-second demo](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4?v=2) · [Copy the example](#try-it-in-a-minute) · [Roadmap](ROADMAP.md)
 
 [![Download Tally for macOS on Apple silicon (DMG)](docs/download-macos.svg)](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-macOS-arm64.dmg)
 [![Download Tally for Windows x64 (EXE)](docs/download-windows.svg)](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-Windows-x64-setup.exe)
 
+[![Install on Android with Chrome](docs/install-android.svg)](#android)
+[![Install on iPhone with Safari](docs/install-iphone.svg)](#iphone)
+
 [Installation guide](#install-tally) · [Release notes and checksums](https://github.com/chrism-ai-labs/tally-web/releases/latest) · [All versions](https://github.com/chrism-ai-labs/tally-web/releases)
 
-[![Watch Tally work out a studio quote in 32 seconds. Three overlapping sheets show the quote, everyday maths and saved formulas.](docs/tally-demo.jpg)](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4)
+[![Watch Tally work out a studio quote in 32 seconds. Three overlapping sheets show the quote, everyday maths and saved formulas.](docs/tally-demo.jpg)](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4?v=2)
 
 **A notepad that does the maths as you type.** Change six hours to eight and the labour, tax and total all update. You can try it without an account.
 
 [Read the source](source/) · [Build your own copy](#build-your-own-copy) · [GPLv3](LICENSE) · [Report an issue](https://github.com/chrism-ai-labs/tally-web/issues) · [Report a security problem privately](SECURITY.md) · [Project home](https://github.com/chrism-ai-labs/tally-web)
 
 ## Install Tally
+
+### Mac and Windows
 
 Quit any earlier version from the menu bar or system tray first.
 
@@ -25,6 +30,21 @@ Quit any earlier version from the menu bar or system tray first.
 The Mac app is ad-hoc signed and lacks Apple notarisation. The Windows installer is unsigned. If your system blocks installation, [use the web app](https://sai-sentinal-ai.github.io/tally-web/). Tally starts at login by default. You can turn this off in its menu.
 
 Desktop sheets stay on this device. The browser keeps its own separate sheets.
+
+### Android
+
+1. [Open Tally](https://sai-sentinal-ai.github.io/tally-web/) in **Chrome**.
+2. Tap **⋮** beside the address bar, then **Install and create shortcut** → **Install**. Some versions call the first option **Add to Home screen**.
+3. Open Tally from your home screen while online and let it finish loading before going offline.
+
+### iPhone
+
+1. [Open Tally](https://sai-sentinal-ai.github.io/tally-web/) in **Safari**.
+2. Tap **Share** → **Add to Home Screen**. If Share is hidden, open the page menu first.
+3. Turn on **Open as Web App** if shown, then tap **Add**.
+4. Open Tally from your Home Screen while online and let it finish loading before going offline.
+
+Both phones install Tally as a **progressive web app (PWA)**. If you opened the link inside another app, switch to Chrome on Android or Safari on iPhone to see the install options.
 
 ## Set up with an agent
 
@@ -100,8 +120,8 @@ The total is **$977.50**. Change `hours` to `8` and it becomes **$1,173**. Every
 ### Take it with you
 
 - **Web** · Open the [live calculator](https://sai-sentinal-ai.github.io/tally-web/). No account is required for local sheets. Open the help panel for more examples.
-- **iPhone** · In Safari choose Share, then Add to Home Screen. Load it once online before going offline.
-- **Windows and Mac** · [Install the desktop app](#install-tally) to bring up a sheet over another window.
+- **Phone** · Add Tally to your home screen on [Android](#android) or [iPhone](#iphone) to use it offline.
+- **Windows and Mac** · [Install the desktop app](#mac-and-windows) to bring up a sheet over another window.
 
 <details>
 <summary>See the phone layout</summary>

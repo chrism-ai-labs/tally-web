@@ -6,6 +6,9 @@
 
 ## Done recently
 
+- Added [Android](README.md#android) and [iPhone](README.md#iphone) installation steps beside the desktop downloads. The demo ends with desktop and mobile options and a QR code for the live app.
+- Fixed first-launch offline use by saving the web app’s scripts and styles on the first online visit.
+
 - Added a [security policy](SECURITY.md) and a private reporting option for web and desktop users.
 
 - Published [Tally 0.5.0](https://github.com/chrism-ai-labs/tally-web/releases/tag/v0.5.0) for Apple silicon Macs and Windows x64. Added automated packaging, checksums, downloads and a [release guide](docs/releasing.md).
