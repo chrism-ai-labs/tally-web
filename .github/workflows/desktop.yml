@@ -1,0 +1,129 @@
+name: Desktop release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the version in the source tree from main
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build and check ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macOS-arm64
+            os: macos-15
+            bundles: app,dmg
+          - platform: Windows-x64
+            os: windows-2025
+            bundles: nsis
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: source
+    env:
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_KEY: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check release version
+        shell: bash
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_REF_TYPE" != tag || "$GITHUB_REF_NAME" == "v$version" ]]
+          [[ "$(node -p "require('./package.json').version")" == "$version" ]]
+          [[ "$(node -p "require('./package-lock.json').packages[''].version")" == "$version" ]]
+          rustup default stable
+          cargo metadata --manifest-path src-tauri/Cargo.toml --format-version 1 --locked --no-deps > "../build-metadata.json"
+          node -e "if(require(process.argv[1]).packages[0].version !== process.argv[2]) process.exit(1)" "../build-metadata.json" "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm test
+      - run: npm run tauri build -- --bundles ${{ matrix.bundles }}
+      - name: Verify disk image and bundled app
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          dmg=(src-tauri/target/release/bundle/dmg/*.dmg)
+          [[ ${#dmg[@]} == 1 ]]
+          hdiutil verify "${dmg[0]}"
+          mount="$RUNNER_TEMP/mounted"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "${dmg[0]}"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/Tally.app"
+          codesign --verify --deep --strict "$app"
+          binary=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          lipo -verify_arch arm64 "$app/Contents/MacOS/$binary"
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" == "$VERSION" ]]
+          mkdir ../out
+          cp "${dmg[0]}" ../out/Tally-macOS-arm64.dmg
+      - name: Install on the Windows runner and verify the executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe)
+          if ($files.Count -ne 1) { throw "Expected one installer" }
+          $dir = Join-Path $env:RUNNER_TEMP "TallyTest"
+          $install = Start-Process $files[0].FullName -ArgumentList "/S /D=$dir" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Installation failed" }
+          $app = Get-Item "$dir/tally.exe"
+          if ($app.VersionInfo.ProductVersion -ne $env:VERSION) { throw "Installed version mismatch" }
+          New-Item -ItemType Directory ../out
+          Copy-Item $files[0].FullName ../out/Tally-Windows-x64-setup.exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-${{ matrix.platform }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: package
+    if: github.event_name == 'push' || (inputs.publish && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: installer-*
+          path: out
+          merge-multiple: true
+      - name: Publish both installers and checksums together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag=v$(jq -r .version source/src-tauri/tauri.conf.json)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+            if grep -Fxq "refs/tags/$tag" <<< "$tags"; then
+              echo "Refusing to reuse an existing tag." >&2
+              exit 1
+            fi
+          fi
+          cd out
+          sha256sum Tally-macOS-arm64.dmg Tally-Windows-x64-setup.exe > SHA256SUMS.txt
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Tally $tag" \
+            --notes-file ../docs/desktop-release.md \
+            Tally-macOS-arm64.dmg Tally-Windows-x64-setup.exe SHA256SUMS.txt
