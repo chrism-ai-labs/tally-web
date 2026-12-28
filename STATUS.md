@@ -6,6 +6,8 @@
 
 ## Done recently
 
+- Added a [security policy](SECURITY.md) and a private reporting option for web and desktop users.
+
 - Published [Tally 0.5.0](https://github.com/chrism-ai-labs/tally-web/releases/tag/v0.5.0) for Apple silicon Macs and Windows x64. Added automated packaging, checksums, downloads and a [release guide](docs/releasing.md).
 
 - Linked the [live calculator](https://sai-sentinal-ai.github.io/tally-web/) and [32-second demo](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4) above the setup instructions. The example uses the same studio quote as the film.

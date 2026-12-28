@@ -11,7 +11,7 @@
 
 **A notepad that does the maths as you type.** Change six hours to eight and the labour, tax and total all update. You can try it without an account.
 
-[Read the source](source/) · [Build your own copy](#build-your-own-copy) · [GPLv3](LICENSE) · [Report an issue](https://github.com/chrism-ai-labs/tally-web/issues) · [Project home](https://github.com/chrism-ai-labs/tally-web)
+[Read the source](source/) · [Build your own copy](#build-your-own-copy) · [GPLv3](LICENSE) · [Report an issue](https://github.com/chrism-ai-labs/tally-web/issues) · [Report a security problem privately](SECURITY.md) · [Project home](https://github.com/chrism-ai-labs/tally-web)
 
 ## Install Tally
 
