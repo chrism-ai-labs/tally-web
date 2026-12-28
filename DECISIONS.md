@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-29 Separate portable storage and tutorial examples
+
+Build portable Windows as a separate target so moving the folder keeps sheet history, settings and the WebView profile together. Leave the installed app’s data and startup preference alone. Back up only after the saved file passes validation. Run each guide example through the normal calculator, keeping practice outside history until an explicit request opens a new sheet.
+
 ## 2026-12-29 Install Tally from the phone browser
 
 Use the same progressive web app on Android and iPhone. The phone buttons lead to browser instructions. Save the scripts and styles during installation because the initial page can load before the service worker takes control. This keeps the calculator available on the first offline launch.

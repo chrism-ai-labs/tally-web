@@ -8,11 +8,13 @@
 [![Install on Android with Chrome](docs/install-android.svg)](#android)
 [![Install on iPhone with Safari](docs/install-iphone.svg)](#iphone)
 
-[Installation guide](#install-tally) · [Release notes and checksums](https://github.com/chrism-ai-labs/tally-web/releases/latest) · [All versions](https://github.com/chrism-ai-labs/tally-web/releases)
+**[Windows portable ZIP](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-Windows-x64-portable.zip)** · [Installation guide](#install-tally) · [Release notes and checksums](https://github.com/chrism-ai-labs/tally-web/releases/latest) · [All versions](https://github.com/chrism-ai-labs/tally-web/releases)
 
 [![Watch Tally work out a studio quote in 32 seconds. Three overlapping sheets show the quote, everyday maths and saved formulas.](docs/tally-demo.jpg)](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4?v=2)
 
-**A notepad that does the maths as you type.** Change six hours to eight and the labour, tax and total all update. You can try it without an account.
+**When a spreadsheet is too much and a calculator isn’t enough.** A six-hour job becomes eight. Edit one number and Tally updates the labour, tax and total. The working stays on the page.
+
+[Try the interactive guide](https://sai-sentinal-ai.github.io/tally-web/) · Select **Guide** for six hands-on examples. No account required.
 
 [Read the source](source/) · [Build your own copy](#build-your-own-copy) · [GPLv3](LICENSE) · [Report an issue](https://github.com/chrism-ai-labs/tally-web/issues) · [Report a security problem privately](SECURITY.md) · [Project home](https://github.com/chrism-ai-labs/tally-web)
 
@@ -26,8 +28,11 @@ Quit any earlier version from the menu bar or system tray first.
 | --- | --- | --- |
 | Mac with Apple silicon | Open the DMG, drag Tally to Applications and launch it once. | Control + Option + Space |
 | Windows x64 | Run the setup EXE, then open Tally from Start. | Ctrl + Alt + Space |
+| Windows x64 portable | Extract the [ZIP](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-Windows-x64-portable.zip) to a writable folder. Run **Tally.exe**. Requires WebView2. | Ctrl + Alt + Space |
 
-The Mac app is ad-hoc signed and lacks Apple notarisation. The Windows installer is unsigned. If your system blocks installation, [use the web app](https://sai-sentinal-ai.github.io/tally-web/). Tally starts at login by default. You can turn this off in its menu.
+The Mac app is ad-hoc signed and lacks Apple notarisation. Both Windows editions are unsigned. If your system blocks installation, [use the web app](https://sai-sentinal-ai.github.io/tally-web/). Installed editions start at login by default. The menu can switch this off.
+
+**Moving the portable edition** · Choose **Quit** from the system tray, then move the whole extracted folder. The app keeps sheets, settings, a launch backup and the WebView profile in **Data** beside Tally.exe. Keep that folder private. For upgrades, back it up first and replace only the executable. The portable copy skips automatic startup and has separate sheets from the installed edition.
 
 Desktop sheets stay on this device. The browser keeps its own separate sheets.
 
@@ -53,8 +58,10 @@ Paste this into Claude Code, Codex, Antigravity, OpenCode or another coding agen
 ```text
 Install Tally from the latest stable release of chrism-ai-labs/tally-web.
 Check my OS and CPU first. Use the DMG for Apple silicon or the setup EXE
-for Windows x64. Download SHA256SUMS.txt from the same release and verify
-the installer against it. Stop on any mismatch. Tell me about signing
+for Windows x64. If portable was requested, use the Windows x64 portable
+ZIP. Extract to a fresh folder after verification. Keep existing Data safe.
+Download SHA256SUMS.txt from the same release and verify the selected file
+before running or extracting it. Stop on any mismatch. Tell me about signing
 and ask before replacing an existing installation. Keep my sheets intact.
 Respect the OS security checks. If this machine isn't supported or the
 installer is blocked, give me https://sai-sentinal-ai.github.io/tally-web/
@@ -119,7 +126,7 @@ The total is **$977.50**. Change `hours` to `8` and it becomes **$1,173**. Every
 
 ### Take it with you
 
-- **Web** · Open the [live calculator](https://sai-sentinal-ai.github.io/tally-web/). No account is required for local sheets. Open the help panel for more examples.
+- **Web** · Open the [live calculator](https://sai-sentinal-ai.github.io/tally-web/). No account is required for local sheets. Open **Guide** for more examples.
 - **Phone** · Add Tally to your home screen on [Android](#android) or [iPhone](#iphone) to use it offline.
 - **Windows and Mac** · [Install the desktop app](#mac-and-windows) to bring up a sheet over another window.
 
@@ -154,6 +161,8 @@ Install the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) f
 ```sh
 # Windows
 npm run tauri build -- --bundles nsis
+# Windows portable (run the resulting src-tauri/target/release/tally.exe in a writable folder)
+npm run tauri build -- --no-bundle --features portable
 # macOS
 npm run tauri build -- --bundles app,dmg
 ```
@@ -170,7 +179,7 @@ Use a separate Supabase project you control. Review [the schema and access polic
 
 ## Releases
 
-The [release workflow](https://github.com/chrism-ai-labs/tally-web/actions/workflows/desktop.yml) builds and checks both installers together. See the [release guide](docs/releasing.md) and [roadmap](ROADMAP.md).
+The [release workflow](https://github.com/chrism-ai-labs/tally-web/actions/workflows/desktop.yml) builds and checks both installers and the portable ZIP together. See the [release guide](docs/releasing.md) and [roadmap](ROADMAP.md).
 
 ## Licence
 
