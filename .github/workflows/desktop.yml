@@ -70,7 +70,7 @@ jobs:
           app="$mount/Tally.app"
           codesign --verify --deep --strict "$app"
           binary=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
-          lipo -verify_arch arm64 "$app/Contents/MacOS/$binary"
+          lipo "$app/Contents/MacOS/$binary" -verify_arch arm64
           [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" == "$VERSION" ]]
           mkdir ../out
           cp "${dmg[0]}" ../out/Tally-macOS-arm64.dmg
