@@ -4,11 +4,14 @@
 
 [![Download Tally for macOS on Apple silicon (DMG)](docs/download-macos.svg)](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-macOS-arm64.dmg)
 [![Download Tally for Windows x64 (EXE)](docs/download-windows.svg)](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-Windows-x64-setup.exe)
+[![Download Tally portable for Windows x64 (ZIP)](docs/download-portable.svg)](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-Windows-x64-portable.zip)
+
+The portable ZIP runs without a Tally installer. It requires Microsoft Edge WebView2 Runtime on the PC.
 
 [![Install on Android with Chrome](docs/install-android.svg)](#android)
 [![Install on iPhone with Safari](docs/install-iphone.svg)](#iphone)
 
-**[Windows portable ZIP](https://github.com/chrism-ai-labs/tally-web/releases/latest/download/Tally-Windows-x64-portable.zip)** · [Installation guide](#install-tally) · [Release notes and checksums](https://github.com/chrism-ai-labs/tally-web/releases/latest) · [All versions](https://github.com/chrism-ai-labs/tally-web/releases)
+[Installation guide](#install-tally) · [Release notes and checksums](https://github.com/chrism-ai-labs/tally-web/releases/latest) · [All versions](https://github.com/chrism-ai-labs/tally-web/releases)
 
 [![Watch Tally work out a studio quote in 32 seconds. Three overlapping sheets show the quote, everyday maths and saved formulas.](docs/tally-demo.jpg)](https://sai-sentinal-ai.github.io/tally-web/docs/tally-demo.mp4?v=2)
 
@@ -137,7 +140,7 @@ The total is **$977.50**. Change `hours` to `8` and it becomes **$1,173**. Every
 
 </details>
 
-Sheets are stored on your device. Clearing site data can remove them. Keep a separate copy of anything important. Public sync sign-ups are not offered. Self-hosters can configure their own sync service.
+Sheets are stored on your device. Clearing site data can remove them. Keep a separate copy of anything important. Public sync sign-ups are not offered. The hosted web app keeps **Team sign-in** under **On this device** for existing project team accounts. Public desktop downloads store sheets locally. Self-hosters can configure their own sync service.
 
 ## Build your own copy
 
@@ -169,7 +172,7 @@ npm run tauri build -- --bundles app,dmg
 
 ### Optional sync
 
-Use a separate Supabase project you control. Review [the schema and access policies](source/supabase/migrations/001_sync.sql) before applying them. Configure email one-time codes. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` in `source/.env.local` and rebuild. Use only a publishable key. Vite embeds both values in the client. Never put service credentials in client configuration.
+Use a separate Supabase project you control. Review [the schema and access policies](source/supabase/migrations/001_sync.sql) before applying them. Configure email one-time codes. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` in `source/.env.local` and rebuild. Set the confirmation and magic link templates to include the one-time code. For an existing-account-only sign-in form, build with `VITE_TEAM_SYNC=true`. Configure sign-up restrictions separately on the server. Use only a publishable key. Vite embeds both values in the client. Never put service credentials in client configuration.
 
 ## Inside Tally
 
