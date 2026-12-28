@@ -1,0 +1,19 @@
+Tally for Windows x64 | Portable edition
+
+Extract the whole ZIP to a writable folder before opening Tally.exe.
+Windows may warn about an unsigned app. WebView2 Runtime is required.
+Quit any installed copy first so the keyboard shortcut is available.
+
+Ctrl + Alt + Space shows or hides the sheet. Choose Quit in the tray
+before moving the folder or unplugging a drive. Closing the window
+only hides the app.
+
+Data/tally.json holds the sheets, variables and settings.
+Data/tally.bak.json is a backup from the previous launch.
+Data/WebView holds local browser preferences and cache.
+Keep the whole folder together. Sheets are plain text inside the JSON.
+Do not share a used Data folder. Back it up before replacing Tally.exe.
+This edition does not register for startup or import installed sheets.
+
+Source and licence
+https://github.com/chrism-ai-labs/tally-web
