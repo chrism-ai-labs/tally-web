@@ -6,6 +6,8 @@
 
 ## Done recently
 
+- Tally Web starts on a blank sheet. **Try the guide** opens practice on request. Direct guide links still work, recent sheets reopen as before and desktop keeps its first-run tutorial.
+
 - Added a [three-step practice sheet](https://sai-sentinal-ai.github.io/tally-web/?guide) to the web app and desktop source. Hours and tax recalculate as you type. Practice stays out of History until you choose **Open in new sheet**. Existing 0.6.0 desktop downloads retain the earlier guide.
 
 - Centred the web sheet on wide screens and capped its width at 760px. Phones keep the available width. Added a portable ZIP download button and moved the hosted team login under **On this device**. [Portable Windows request](https://github.com/chrism-ai-labs/tally-web/issues/1) completed in 0.6.0.

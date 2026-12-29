@@ -129,7 +129,7 @@ The total is **$977.50**. Change `hours` to `8` and it becomes **$1,173**. Every
 
 ### Take it with you
 
-- **Web** · Open the [live calculator](https://sai-sentinal-ai.github.io/tally-web/). No account is required for local sheets. Open **Guide** for more examples.
+- **Web** · Open the [live calculator](https://sai-sentinal-ai.github.io/tally-web/). No account is required for local sheets. Start typing on a blank sheet or select **Try the guide**. The button reads **Guide** after the first edit or visit to the tutorial.
 - **Phone** · Add Tally to your home screen on [Android](#android) or [iPhone](#iphone) to use it offline.
 - **Windows and Mac** · [Install the desktop app](#mac-and-windows) to bring up a sheet over another window.
 

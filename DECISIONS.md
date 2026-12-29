@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-29 Make the web tutorial optional
+
+A visitor arriving with a calculation can paste immediately. Keep practice behind the Guide button and the direct guide link. Preserve the normal return to recent work. Revert this launch change and redeploy the previous web entry point to restore the earlier prompt.
+
 ## 2026-12-29 Separate portable storage and tutorial examples
 
 Build portable Windows as a separate target so moving the folder keeps sheet history, settings and the WebView profile together. Leave the installed app’s data and startup preference alone. Back up only after the saved file passes validation. Run each guide example through the normal calculator, keeping practice outside history until an explicit request opens a new sheet.
